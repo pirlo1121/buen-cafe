@@ -137,9 +137,12 @@
   flex-direction: column;
   justify-content: space-around;
   width: 28px;
-  height: 24px;
+  height: 22px;
   cursor: pointer;
   z-index: 60;
+  background: none;
+  border: none;
+  padding: 0;
 }
 
 .hamburger span {
@@ -153,7 +156,7 @@
 }
 
 .hamburger.active span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .hamburger.active span:nth-child(2) {
@@ -162,61 +165,96 @@
 }
 
 .hamburger.active span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Menú móvil */
+/* Menú móvil - slide desde la izquierda */
 .mobile-menu {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
+  /* dynamic viewport height para móviles */
   background: linear-gradient(135deg, #2C1810 0%, #1a0f0a 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
-  z-index: 50;
+  gap: 1.5rem;
+  z-index: 55;
+  transform: translateX(-100%);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    visibility 0.4s ease;
 }
 
 .mobile-menu.active {
+  transform: translateX(0);
   opacity: 1;
   visibility: visible;
 }
 
-.mobile-menu a {
-  font-size: 1.5rem;
+/* Botón de cerrar (X) */
+.mobile-close {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  color: #f59e0b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 60;
+}
+
+.mobile-close:hover {
+  background: rgba(245, 158, 11, 0.2);
+  transform: rotate(90deg);
+}
+
+.mobile-close:active {
+  transform: scale(0.95) rotate(90deg);
+}
+
+.mobile-menu a.mobile-link {
+  font-size: 1.25rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: #fafaf9;
   transition: color 0.3s ease, transform 0.3s ease;
   position: relative;
+  padding: 0.5rem 1rem;
 }
 
-.mobile-menu a::after {
+.mobile-menu a.mobile-link::after {
   content: '';
   position: absolute;
-  bottom: -4px;
-  left: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 0;
   height: 2px;
   background: #f59e0b;
   transition: width 0.3s ease;
 }
 
-.mobile-menu a:hover {
+.mobile-menu a.mobile-link:hover {
   color: #f59e0b;
-  transform: translateX(5px);
 }
 
-.mobile-menu a:hover::after {
-  width: 100%;
+.mobile-menu a.mobile-link:hover::after {
+  width: 80%;
 }
 
 /* ===== TRANSICIONES GLOBALES ===== */
@@ -298,4 +336,73 @@ img {
 
 .delay-500 {
   animation-delay: 0.5s;
+}
+
+/* ===== MEJORAS RESPONSIVE PARA MÓVIL ===== */
+
+/* Ajustes generales para móvil */
+@media (max-width: 640px) {
+
+  /* Mejor espaciado en móvil */
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Prevenir overflow horizontal */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar más delgada en móvil */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  /* Disable hover effects on touch devices */
+  @media (hover: none) {
+    .card-hover:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+/* Ajustes para tablets pequeñas */
+@media (max-width: 768px) {
+
+  /* Footer mejor en móvil */
+  footer .grid {
+    gap: 2rem;
+  }
+}
+
+/* Safe area para dispositivos con notch */
+@supports (padding: max(0px)) {
+  .mobile-menu {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  nav {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+/* Mejorar touch targets */
+@media (pointer: coarse) {
+
+  a,
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .mobile-link {
+    padding: 0.75rem 1.5rem;
+  }
 }
