@@ -1,0 +1,42 @@
+---
+---
+<header class="relative min-h-screen flex items-center justify-center bg-[#2C1810] overflow-hidden">
+    <!-- Imagen de fondo con overlay mejorado -->
+    <div class="absolute inset-0">
+        <img 
+            src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1920" 
+            class="w-full h-full object-cover opacity-40" 
+            alt="Granos de café tostados en primer plano"
+            loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#2C1810]/50 via-transparent to-[#2C1810]"></div>
+    </div>
+    
+    <!-- Contenido del Hero -->
+    <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto pt-20">
+        <span class="inline-block text-amber-500 tracking-[0.3em] text-xs sm:text-sm font-bold uppercase mb-6 animate-fade-in">
+            ✦ Del grano a la taza ✦
+        </span>
+        <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 animate-fade-in-up text-shadow leading-tight">
+            Pasión por el <span class="gradient-text">Café</span>
+        </h1>
+        <p class="text-base sm:text-xl md:text-2xl font-light text-stone-200 mb-10 max-w-2xl mx-auto animate-fade-in-up delay-200 leading-relaxed">
+            Una guía esencial para amantes de la cafeína: descubre orígenes, domina métodos de preparación y crea las mejores recetas en casa.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-300">
+            <a href="#recetas" class="bg-amber-600 text-white px-8 py-4 rounded-full hover:bg-amber-500 hover:scale-105 transition-all duration-300 font-semibold shadow-lg shadow-amber-900/30">
+                ☕ Ver Recetas
+            </a>
+            <a href="#origen" class="bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-full hover:bg-white hover:text-[#2C1810] transition-all duration-300 font-semibold">
+                📖 Conocer Más
+            </a>
+        </div>
+    </div>
+    
+    <!-- Indicador de scroll -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-float">
+        <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+            <div class="w-1 h-2 bg-amber-500 rounded-full animate-bounce"></div>
+        </div>
+    </div>
+</header>

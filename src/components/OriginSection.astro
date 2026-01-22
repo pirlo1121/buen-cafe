@@ -1,0 +1,50 @@
+---
+import { historia } from '../data/coffeeData';
+---
+<section id="origen" class="py-20 md:py-28 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <!-- Imagen -->
+            <div class="relative reveal-left order-2 md:order-1">
+                <div class="absolute -top-4 -left-4 w-20 h-20 md:w-28 md:h-28 bg-amber-100 rounded-full z-0"></div>
+                <div class="absolute -bottom-4 -right-4 w-16 h-16 bg-amber-200 rounded-full z-0"></div>
+                <img 
+                    src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=800" 
+                    alt="Recolector de café en plantación" 
+                    class="relative z-10 rounded-2xl shadow-2xl w-full object-cover h-[400px] md:h-[550px]"
+                    loading="lazy"
+                />
+            </div>
+            
+            <!-- Contenido -->
+            <div class="reveal-right order-1 md:order-2">
+                <span class="text-amber-600 font-bold uppercase tracking-wider text-sm">Historia y Geografía</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl text-[#2C1810] font-bold mt-2 mb-6 leading-tight">El Cinturón del Café</h2>
+                <p class="text-base md:text-lg text-stone-600 mb-6 leading-relaxed">
+                    El café no crece en cualquier lugar. Necesita las condiciones perfectas del trópico: altitud, humedad y temperatura específicas. La mayoría del café del mundo se cultiva en el <strong>"Cinturón del Café"</strong>, una franja entre los trópicos de Cáncer y Capricornio.
+                </p>
+                
+                <!-- Tarjeta de leyenda -->
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-xl mb-8">
+                    <h4 class="font-bold text-amber-800 mb-2">🐐 {historia.titulo}</h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">{historia.texto}</p>
+                </div>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-amber-600 mr-3 text-2xl">🌍</span>
+                        <span class="text-stone-700"><strong class="text-[#2C1810]">África (Etiopía, Kenia):</strong> Cuna del café. Notas frutales, florales y acidez vibrante y brillante.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-600 mr-3 text-2xl">🌎</span>
+                        <span class="text-stone-700"><strong class="text-[#2C1810]">América (Colombia, Brasil):</strong> Mayor productor mundial. Sabores equilibrados con notas a nuez, caramelo y chocolate.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-600 mr-3 text-2xl">🌏</span>
+                        <span class="text-stone-700"><strong class="text-[#2C1810]">Asia (Indonesia, Vietnam):</strong> Cuerpo denso, notas terrosas, especiadas y baja acidez característica.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

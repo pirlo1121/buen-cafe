@@ -1,0 +1,177 @@
+---
+import '../styles/global.css';
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Guía completa sobre el mundo del café: orígenes, variedades, métodos de preparación y las mejores recetas para preparar en casa." />
+		<meta name="keywords" content="café, coffee, recetas café, barista, espresso, cappuccino, métodos de preparación" />
+		<meta name="author" content="Cultura Café" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+		
+		<!-- Open Graph -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content="Descubre el fascinante mundo del café: desde sus orígenes hasta las mejores recetas." />
+		<meta property="og:type" content="website" />
+	</head>
+	<body class="bg-[#FDFBF7] text-stone-800 font-sans overflow-x-hidden">
+		
+		<!-- NAVEGACIÓN -->
+		<nav class="fixed top-0 w-full bg-[#2C1810]/95 backdrop-blur-md text-white z-50 py-4 shadow-lg">
+			<div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+				<a href="#" class="font-serif text-xl md:text-2xl font-bold tracking-wider text-amber-500 hover:text-amber-400 transition-colors">
+					☕ CULTURA CAFÉ
+				</a>
+				
+				<!-- Menú Desktop -->
+				<ul class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-wide">
+					<li><a href="#origen" class="hover:text-amber-500 transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-amber-500 after:transition-all hover:after:w-full">Origen</a></li>
+					<li><a href="#variedades" class="hover:text-amber-500 transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-amber-500 after:transition-all hover:after:w-full">Variedades</a></li>
+					<li><a href="#preparacion" class="hover:text-amber-500 transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-amber-500 after:transition-all hover:after:w-full">Preparación</a></li>
+					<li><a href="#recetas" class="hover:text-amber-500 transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-amber-500 after:transition-all hover:after:w-full">Recetas</a></li>
+				</ul>
+				
+				<!-- Hamburguesa Mobile -->
+				<button class="hamburger md:hidden" id="hamburger" aria-label="Abrir menú de navegación">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+			</div>
+		</nav>
+		
+		<!-- Menú Móvil -->
+		<div class="mobile-menu" id="mobileMenu">
+			<a href="#origen" class="mobile-link">Origen</a>
+			<a href="#variedades" class="mobile-link">Variedades</a>
+			<a href="#preparacion" class="mobile-link">Preparación</a>
+			<a href="#recetas" class="mobile-link">Recetas</a>
+		</div>
+		
+		<slot />
+
+		<!-- FOOTER MEJORADO -->
+		<footer class="bg-[#2C1810] text-stone-300 pt-16 pb-8 mt-20">
+			<div class="max-w-6xl mx-auto px-4">
+				<!-- Grid Principal -->
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+					<!-- Columna 1: Logo y Descripción -->
+					<div class="lg:col-span-2">
+						<h3 class="font-serif text-2xl font-bold text-amber-500 mb-4">☕ Cultura Café</h3>
+						<p class="text-stone-400 leading-relaxed mb-6 max-w-md">
+							Tu guía completa para explorar el fascinante mundo del café. Desde los orígenes del grano hasta las técnicas de los mejores baristas del mundo.
+						</p>
+						<!-- Redes Sociales -->
+						<div class="flex space-x-4">
+							<a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-amber-600 flex items-center justify-center transition-colors" aria-label="Instagram">
+								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+							</a>
+							<a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-amber-600 flex items-center justify-center transition-colors" aria-label="Twitter">
+								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+							</a>
+							<a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-amber-600 flex items-center justify-center transition-colors" aria-label="YouTube">
+								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+							</a>
+							<a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-amber-600 flex items-center justify-center transition-colors" aria-label="Pinterest">
+								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+							</a>
+						</div>
+					</div>
+					
+					<!-- Columna 2: Enlaces Rápidos -->
+					<div>
+						<h4 class="font-bold text-white uppercase tracking-wider text-sm mb-4">Navegación</h4>
+						<ul class="space-y-3">
+							<li><a href="#origen" class="text-stone-400 hover:text-amber-500 transition-colors">Origen del Café</a></li>
+							<li><a href="#variedades" class="text-stone-400 hover:text-amber-500 transition-colors">Variedades de Grano</a></li>
+							<li><a href="#preparacion" class="text-stone-400 hover:text-amber-500 transition-colors">Métodos de Preparación</a></li>
+							<li><a href="#recetas" class="text-stone-400 hover:text-amber-500 transition-colors">Recetas de Café</a></li>
+						</ul>
+					</div>
+					
+					<!-- Columna 3: Recursos -->
+					<div>
+						<h4 class="font-bold text-white uppercase tracking-wider text-sm mb-4">Recursos</h4>
+						<ul class="space-y-3">
+							<li><a href="#" class="text-stone-400 hover:text-amber-500 transition-colors">Guía del Barista</a></li>
+							<li><a href="#" class="text-stone-400 hover:text-amber-500 transition-colors">Glosario del Café</a></li>
+							<li><a href="#" class="text-stone-400 hover:text-amber-500 transition-colors">Tiendas Recomendadas</a></li>
+							<li><a href="#" class="text-stone-400 hover:text-amber-500 transition-colors">Blog</a></li>
+						</ul>
+					</div>
+				</div>
+				
+				<!-- Línea Divisoria -->
+				<div class="border-t border-stone-700 pt-8">
+					<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+						<p class="text-stone-500 text-sm">
+							&copy; 2026 Cultura Café. Hecho con ❤️ y ☕ usando Astro.
+						</p>
+						<p class="text-stone-500 text-sm">
+							Las imágenes son de <a href="https://unsplash.com" target="_blank" class="text-amber-500 hover:underline">Unsplash</a>
+						</p>
+					</div>
+				</div>
+			</div>
+		</footer>
+		
+		<!-- Script para menú móvil y animaciones -->
+		<script>
+			// Menú Hamburguesa
+			const hamburger = document.getElementById('hamburger');
+			const mobileMenu = document.getElementById('mobileMenu');
+			const mobileLinks = document.querySelectorAll('.mobile-link');
+			
+			if (hamburger && mobileMenu) {
+				hamburger.addEventListener('click', () => {
+					hamburger.classList.toggle('active');
+					mobileMenu.classList.toggle('active');
+					document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+				});
+				
+				mobileLinks.forEach(link => {
+					link.addEventListener('click', () => {
+						hamburger.classList.remove('active');
+						mobileMenu.classList.remove('active');
+						document.body.style.overflow = '';
+					});
+				});
+			}
+			
+			// Animaciones al hacer scroll con Intersection Observer
+			const observerOptions = {
+				threshold: 0.1,
+				rootMargin: '0px 0px -50px 0px'
+			};
+			
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('active');
+					}
+				});
+			}, observerOptions);
+			
+			document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+				observer.observe(el);
+			});
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	h1, h2, h3 { font-family: 'Lora', serif; }
+	body { font-family: 'Inter', sans-serif; }
+</style>
